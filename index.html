@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will Nivelación | Clases de Inglés</title>
+    
+    <!-- Favicon: Muestra el ícono en la pestaña del navegador -->
+    <link rel="icon" type="image/png" href="icons8-william-shakespeare-64 (1).png">
+    
+    <!-- Se incluye una fuente Sans-Serif moderna para el cuerpo del texto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables de Color y Diseño - Alto Contraste */
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #111111;
+            --text-light: #555555;
+            --accent-color: #0B132B; /* Azul Medianoche Profundo */
+            --box-bg: #f4f4f4;
+            --wa-color: #25D366;
+        }
+
+        /* Reset Básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Tipografía de Alto Impacto */
+        h1, h2, .logo-text {
+            font-family: 'Cooper Black', Georgia, serif;
+            font-weight: normal;
+        }
+
+        /* Navegación */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: var(--bg-color);
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: 40px;
+            display: block;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 1.6rem;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-btn {
+            font-size: 0.85rem;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            color: var(--text-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 7rem 5% 5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            line-height: 1.05;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 800px;
+            font-weight: 300;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Botón Principal - Geométrico */
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--text-main);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 1.2rem 2.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* Sección de Beneficios (3 Columnas) */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Cajas geométricas */
+        .feature-box {
+            background-color: var(--box-bg);
+            padding: 3rem 2.5rem;
+            border-top: 4px solid var(--text-main);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon-container {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Íconos vectoriales */
+        .icon-container svg {
+            width: 40px;
+            height: 40px;
+            stroke: var(--accent-color);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .feature-box h3 {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .feature-box p {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 6rem 5%;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        footer h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        footer p.footer-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            color: #cccccc;
+            font-weight: 300;
+        }
+
+        .footer-whatsapp {
+            display: inline-block;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            margin-bottom: 4rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-whatsapp:hover {
+            background-color: #ffffff;
+            color: var(--accent-color);
+        }
+
+        .legal-note {
+            font-size: 0.75rem;
+            color: #888888;
+            max-width: 600px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            font-weight: 300;
+        }
+
+        /* Botón Flotante de WhatsApp */
+        .floating-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--wa-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .floating-wa svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 4rem 5% 3rem;
+            }
+            .features {
+                padding: 3rem 5%;
+            }
+            footer {
+                padding: 4rem 5%;
+            }
+            .floating-wa {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+            .floating-wa svg {
+                width: 26px;
+                height: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">
+            <img src="icons8-william-shakespeare-64 (1).png" alt="Logo" class="logo-img">
+            <span class="logo-text">Will Nivelación</span>
+        </a>
+        <a href="https://wa.me/593995904598" class="nav-btn">Contacto</a>
+    </header>
+
+    <!-- Sección Principal Ajustada (Enfoque Académico y de Fluidez) -->
+    <section class="hero">
+        <h1>Fluidez sin complicaciones.<br>Programa de nivelación de inglés personalizado para ayudarte a hablar con confianza mediante una metodología práctica y un acompañamiento cercano.</h1>
+        <p>Ofrezco un servicio independiente de <strong>nivelación en inglés</strong>, diseñado especialmente para quienes buscan hablar con fluidez o superar retos académicos. Mediante un enfoque totalmente dinámico, práctico y adaptado a tu ritmo, brindándote las herramientas reales que necesitas para comunicarte con total seguridad.</p>
+        <br>
+        <a href="https://wa.me/593995904598?text=%C2%A1Hola%21+Vi+tu+p%C3%A1gina+web+y+me+interesa+recibir+m%C3%A1s+informaci%C3%B3n+sobre+el+servicio+de+nivelaci%C3%B3n+en+ingl%C3%A9s." class="cta-button" target="_blank" rel="noopener noreferrer">
+            Agendar Sesión de Diagnóstico
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </a>
+    </section>
+
+    <!-- Sección de Características Corregida -->
+    <section class="features">
+        <div class="feature-box">
+            <div class="icon-container">
+                <!-- Ícono de Birrete/Estudiante Vectorial -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                    <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path>
+                </svg>
+            </div>
+            <h3>01 / Personalizado</h3>
+            <p>Diseñado a tu medida para superar dificultades, prepararte para exámenes específicos o subir tus calificaciones con confianza.</p>
+        </div>
+        
+        <div class="feature-box">
+            <div class="icon-container">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </div>
+            <h3>02 / Práctico</h3>
+            <p>Enfoque 100% conversacional centrado en herramientas y situaciones de la vida real, sin teorías aburridas.</p>
+        </div>
+        
+        <div class="feature-box">
+            <div class="icon-container">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+            </div>
+            <h3>03 / Flexible</h3>
+            <p>Horarios y ritmo de enseñanza adaptados completamente a tu agenda diaria y a tus objetivos académicos.</p>
+        </div>
+    </section>
+
+    <footer>
+        <h2>¿Listo para dar el siguiente paso?</h2>
+        <p class="footer-subtitle">Hablemos sobre tus objetivos con el idioma.</p>
+        <a href="https://wa.me/593995904598" class="footer-whatsapp" target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp</a>
+        <p class="legal-note">Servicios independientes de capacitación y enseñanza de idiomas.</p>
+    </footer>
+
+    <a href="https://wa.me/593995904598?text=%C2%A1Hola%21+Me+gustar%C3%ADa+empezar+con+la+nivelaci%C3%B3n+de+ingl%C3%A9s." class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat en WhatsApp">
+        <svg viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
